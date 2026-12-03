@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7ff" />
+  <meta name="description" content="TaskKuliah membantu mahasiswa mengelola tugas, mata kuliah, dan deadline dalam satu tempat." />
+  <title>TaskKuliah — Semua Tugas, Satu Tempat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --ink:#202344;--muted:#747895;--purple:#5b61e8;--purple2:#7978f5;--lav:#eeefff;
+      --bg:#f8f8ff;--white:#fff;--line:#e9e9f5;--green:#1ca77b;--red:#e66d81;
+      --shadow:0 24px 70px rgba(64,65,145,.13);--radius:24px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1160px,calc(100% - 48px));margin:auto}
+    .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(248,248,255,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(225,226,243,.75)}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;letter-spacing:-.7px}
+    .brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#7a7cf6,#5559df);display:grid;place-items:center;color:#fff;box-shadow:0 8px 18px rgba(91,97,232,.25)}
+    .brand-mark svg{width:22px;height:22px}
+    .nav-links{display:flex;align-items:center;gap:32px;color:#686d89;font-size:13px;font-weight:700}
+    .nav-links a:hover{color:var(--purple)}
+    .btn{border:0;border-radius:14px;padding:13px 20px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{color:#fff;background:linear-gradient(120deg,var(--purple),#7978f5);box-shadow:0 12px 26px rgba(91,97,232,.24)}
+    .btn-primary:hover{box-shadow:0 16px 30px rgba(91,97,232,.32)}
+    .btn-outline{color:var(--purple);background:#fff;border:1px solid #dfe0fb}
+    .btn-soft{background:var(--lav);color:var(--purple)}
+    .hero{position:relative;overflow:hidden;padding:84px 0 88px}
+    .hero:before{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-210px;background:radial-gradient(circle,rgba(129,128,255,.18),rgba(129,128,255,0) 68%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:54px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:#ededff;color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.4px}
+    .eyebrow span{width:7px;height:7px;border-radius:50%;background:#7778f4;box-shadow:0 0 0 4px #dadaff}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-1.5px}
+    h1{font-size:clamp(42px,5.3vw,66px);line-height:1.12;margin:22px 0 20px;font-weight:800}
+    h1 em{font-style:normal;color:var(--purple)}
+    .hero-copy{max-width:510px;color:var(--muted);font-size:16px;line-height:1.85;margin-bottom:28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .trust{display:flex;align-items:center;gap:12px;margin-top:30px;color:#888ba4;font-size:11px}
+    .avatars{display:flex;padding-left:4px}
+    .avatars span{width:27px;height:27px;border-radius:50%;border:2px solid var(--bg);margin-left:-5px;display:grid;place-items:center;background:#dedfff;color:#5559c8;font-size:9px;font-weight:800}
+    .hero-visual{position:relative;min-height:520px;display:grid;place-items:center}
+    .glow{position:absolute;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,#e1e1ff 0%,rgba(225,225,255,0) 70%)}
+    .phone{position:relative;width:294px;padding:12px;border:1px solid #e7e7f3;border-radius:37px;background:#fff;box-shadow:0 36px 85px rgba(64,65,145,.22);transform:rotate(-4deg);z-index:2}
+    .phone-screen{background:#f8f8ff;border-radius:28px;padding:18px 15px 15px;min-height:470px;overflow:hidden}
+    .phone-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+    .mini-brand{font-size:8px;font-weight:800;color:var(--purple);letter-spacing:.8px}
+    .phone-greeting{font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;line-height:1.25}
+    .phone-sub{font-size:9px;color:#8a8da7;margin-top:5px}
+    .bell{width:29px;height:29px;border-radius:10px;background:white;display:grid;place-items:center;color:#8185a3}
+    .progress-card{margin-top:17px;border-radius:17px;padding:15px;background:linear-gradient(130deg,#5c62e9,#7a79f4);color:white}
+    .progress-head{display:flex;justify-content:space-between;align-items:center;font-size:9px}
+    .progress-head strong{font-size:23px;font-family:'Plus Jakarta Sans'}
+    .progress-track{height:6px;border-radius:8px;background:#ffffff55;margin:10px 0 7px;overflow:hidden}
+    .progress-track span{display:block;height:100%;width:68%;background:white;border-radius:8px}
+    .progress-note{font-size:8px;opacity:.9}
+    .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 18px}
+    .mini-stat{background:white;border-radius:13px;padding:11px}
+    .mini-stat small{display:block;color:#8a8da7;font-size:8px}
+    .mini-stat b{font-family:'Plus Jakarta Sans';font-size:20px;display:block;line-height:1.5}
+    .mini-stat span{font-size:8px;color:#9b9db2}
+    .mini-section{display:flex;justify-content:space-between;align-items:center;font-family:'Plus Jakarta Sans';font-size:11px;font-weight:800;margin-bottom:9px}
+    .mini-section a{font-family:'DM Sans';font-size:8px;color:var(--purple)}
+    .mini-task{display:flex;align-items:center;gap:9px;padding:10px;background:white;border:1px solid #eeeef8;border-radius:13px;margin-bottom:8px}
+    .course-icon{width:32px;height:32px;border-radius:10px;background:#ededff;color:var(--purple);display:grid;place-items:center;font-weight:800;font-size:10px}
+    .mini-task b{display:block;font-size:8px;line-height:1.4}
+    .mini-task small{display:block;font-size:7px;color:#8a8da7}
+    .mini-task time{margin-left:auto;font-size:7px;color:var(--red);font-weight:700;white-space:nowrap}
+    .mini-add{background:#ededff;color:var(--purple);border-radius:11px;padding:9px 11px;font-size:9px;font-weight:800;text-align:center;margin-top:8px}
+    .float-card{position:absolute;z-index:3;background:white;border:1px solid #ededf7;border-radius:16px;padding:13px 15px;box-shadow:var(--shadow)}
+    .float-card.one{left:0;top:94px;transform:rotate(-7deg)}
+    .float-card.two{right:-3px;bottom:100px;transform:rotate(6deg)}
+    .float-card small{display:block;color:#999bb0;font-size:9px}
+    .float-card b{font-family:'Plus Jakarta Sans';font-size:13px}
+    .float-icon{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#e8f8f2;color:var(--green);margin-right:6px;vertical-align:middle}
+    .section{padding:84px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    .kicker{color:var(--purple);font-weight:800;text-transform:uppercase;font-size:10px;letter-spacing:1.3px;margin-bottom:12px}
+    h2{font-size:clamp(30px,4vw,43px);line-height:1.2;margin-bottom:14px}
+    .section-head p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+    .problem{background:#fff;border-top:1px solid #f0f0f8;border-bottom:1px solid #f0f0f8}
+    .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .problem-card{padding:25px;border:1px solid var(--line);border-radius:20px;background:#fff}
+    .problem-icon{width:43px;height:43px;border-radius:14px;background:#f0f0ff;color:var(--purple);display:grid;place-items:center;margin-bottom:18px}
+    .problem-card h3{font-size:16px;letter-spacing:-.4px;margin-bottom:8px}
+    .problem-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .solution-banner{margin-top:21px;padding:20px 24px;border-radius:18px;background:linear-gradient(100deg,#f0f0ff,#f8f7ff);display:flex;align-items:center;gap:14px;color:#555a9e;font-size:13px}
+    .solution-banner strong{color:var(--purple)}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .feature-card{padding:25px;border-radius:21px;background:white;border:1px solid var(--line);transition:.2s}
+    .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .feature-icon{width:45px;height:45px;border-radius:14px;background:#eeeeff;color:var(--purple);display:grid;place-items:center;margin-bottom:18px}
+    .feature-card h3{font-size:16px;letter-spacing:-.4px;margin-bottom:8px}
+    .feature-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .workflow{background:#25264b;color:white;position:relative;overflow:hidden}
+    .workflow:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(119,119,245,.23),transparent 70%);right:-100px;top:-230px}
+    .workflow .section-head{position:relative}
+    .workflow .section-head .kicker{color:#a9aaff}
+    .workflow .section-head p{color:#b8bad3}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+    .step{padding:23px 18px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.055)}
+    .step-number{font-family:'Plus Jakarta Sans';font-size:11px;color:#aaaaff;font-weight:800;letter-spacing:1px}
+    .step h3{font-size:15px;letter-spacing:-.3px;margin:17px 0 7px}
+    .step p{color:#b8bad3;font-size:11px;line-height:1.8;margin:0}
+    .prototype{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .prototype-art{min-height:350px;border-radius:28px;background:linear-gradient(140deg,#e8e9ff,#f8f7ff);display:grid;place-items:center;position:relative;overflow:hidden}
+    .prototype-art:before,.prototype-art:after{content:"";position:absolute;border:1px solid rgba(91,97,232,.15);border-radius:50%;width:280px;height:280px}
+    .prototype-art:after{width:370px;height:370px}
+    .prototype-card{position:relative;z-index:1;background:white;border:1px solid #ededfa;border-radius:21px;padding:18px;width:230px;box-shadow:var(--shadow);transform:rotate(5deg)}
+    .prototype-card .line{height:8px;border-radius:8px;background:#eeeefa;margin:11px 0}
+    .prototype-card .line.short{width:60%}
+    .prototype-card .mock-pill{display:inline-block;border-radius:20px;padding:6px 9px;background:#ededff;color:var(--purple);font-size:8px;font-weight:800;margin:3px 3px 3px 0}
+    .prototype-copy p{font-size:13px;color:var(--muted);line-height:1.9}
+    .prototype-copy ul{padding:0;list-style:none;margin:20px 0 26px;display:grid;gap:11px}
+    .prototype-copy li{display:flex;align-items:center;gap:10px;color:#555a77;font-size:12px}
+    .check{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:#e7f7f0;color:var(--green);font-size:12px;font-weight:900;flex:none}
+    .cta{padding:72px 0;background:linear-gradient(120deg,#ededff,#f7f6ff)}
+    .cta-box{background:linear-gradient(120deg,#555be0,#7775f0);border-radius:28px;padding:46px;display:flex;align-items:center;justify-content:space-between;gap:30px;color:white;box-shadow:0 25px 60px rgba(83,88,218,.22)}
+    .cta-box h2{font-size:clamp(26px,3.3vw,38px);margin:0 0 9px}
+    .cta-box p{color:#e0e0ff;font-size:13px;margin:0;max-width:500px}
+    .cta-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+    .cta .btn-primary{background:#fff;color:var(--purple);box-shadow:none}
+    .cta .btn-outline{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:white}
+    footer{padding:30px 0;background:#222344;color:#c4c5dc}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:22px;font-size:10px}
+    footer .brand{color:white;font-size:15px}
+    footer .brand-mark{width:31px;height:31px;border-radius:10px}
+    footer p{margin:0;color:#a7a9c3}
+    .form-notice{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff5e9;color:#98601b;font-size:12px}
+    .mobile-menu{display:none}
+    @media(max-width:900px){.hero-grid{gap:15px}.hero-visual{transform:scale(.9)}.steps{grid-template-columns:repeat(2,1fr)}.prototype{gap:28px}}
+    @media(max-width:700px){.container{width:min(100% - 34px,520px)}nav{height:68px}.nav-links{display:none}.nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;padding:18px 24px 22px;background:#fff;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}.mobile-menu{display:grid;place-items:center;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;width:40px;height:40px}.nav-cta{display:none}.hero{padding:60px 0 48px}.hero-grid{grid-template-columns:1fr}.hero-copy{font-size:14px}.hero-visual{min-height:490px;margin-top:0;transform:none}.phone{width:270px}.float-card.one{left:0;top:70px}.float-card.two{right:0;bottom:72px}.section{padding:65px 0}.problem-grid,.features-grid{grid-template-columns:1fr}.problem-card,.feature-card{padding:21px}.solution-banner{align-items:flex-start;font-size:12px}.steps{grid-template-columns:1fr 1fr}.step{padding:18px 15px}.prototype{grid-template-columns:1fr}.prototype-art{min-height:300px;order:2}.prototype-copy{order:1}.cta{padding:52px 0}.cta-box{padding:28px 23px;align-items:flex-start;flex-direction:column}.cta-actions{width:100%}.cta-actions .btn{flex:1}.footer-inner{flex-direction:column;align-items:flex-start}.footer-inner p{line-height:1.7}}
+    @media(max-width:390px){h1{font-size:40px}.steps{grid-template-columns:1fr}.hero-actions .btn{width:100%}.phone{transform:scale(.94) rotate(-4deg)}}
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav aria-label="Navigasi utama">
+        <a class="brand" href="#home" aria-label="TaskKuliah beranda">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 12.5 10.2 16 17.5 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8 20 6v5.5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          TaskKuliah
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#masalah">Permasalahan</a><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara Kerja</a><a href="#prototype">Prototype</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <a class="btn btn-primary nav-cta" href="#prototype">Coba Prototype <span aria-hidden="true">↗</span></a>
+          <button class="mobile-menu" id="menuButton" aria-label="Buka navigasi" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span></span> TEMAN PRODUKTIF MAHASISWA</div>
+          <h1>Semua tugas kuliah,<br /><em>satu tempat.</em></h1>
+          <p class="hero-copy">Sering lupa deadline karena tugas tersebar di banyak aplikasi? TaskKuliah membantumu mencatat, mengatur, dan memantau semua tugas perkuliahan dalam satu dashboard yang lebih rapi.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#prototype">Jelajahi Prototype <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#fitur">Lihat Fitur</a>
+          </div>
+          <div class="trust"><div class="avatars"><span>TK</span><span>✓</span><span>+</span></div><span>Dibuat dari kebutuhan nyata mahasiswa</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Ilustrasi dashboard TaskKuliah">
+          <div class="glow"></div>
+          <div class="float-card one"><small>Deadline terdekat</small><b>Hari ini, 23.59</b></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-top"><div><div class="mini-brand">TASKKULIAH</div><div class="phone-greeting">Halo, Mahasiswa! 👋</div><div class="phone-sub">Siap menuntaskan tugas hari ini?</div></div><div class="bell">♧</div></div>
+              <div class="progress-card"><div class="progress-head"><span>Progress belajarmu<br /><small>Minggu ini</small></span><strong>68%</strong></div><div class="progress-track"><span></span></div><div class="progress-note">12 dari 18 tugas selesai</div></div>
+              <div class="mini-stats"><div class="mini-stat"><small>Belum selesai</small><b>06</b><span>Tugas aktif</span></div><div class="mini-stat"><small>Deadline dekat</small><b>03</b><span>7 hari ke depan</span></div></div>
+              <div class="mini-section"><span>Deadline terdekat</span><a href="#prototype">Lihat semua →</a></div>
+              <div class="mini-task"><div class="course-icon">T</div><div><b>Laporan Praktikum 4</b><small>Struktur Data · EdLink</small></div><time>Hari ini</time></div>
+              <div class="mini-task"><div class="course-icon">U</div><div><b>Project UI/UX</b><small>Technopreneurship · WhatsApp</small></div><time>Besok</time></div>
+              <div class="mini-add">＋ Tambah tugas baru</div>
+            </div>
+          </div>
+          <div class="float-card two"><span class="float-icon">✓</span><b>Tugas lebih teratur</b><small>Fokus satu per satu</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem" id="masalah">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Kenali masalahnya</div><h2>Tugas banyak, informasinya<br />tersebar di mana-mana.</h2><p>Informasi tugas sering datang dari berbagai platform. Saat semuanya berpencar, deadline dan detail tugas jadi lebih mudah terlewat.</p></div>
+        <div class="problem-grid">
+          <article class="problem-card"><div class="problem-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z" stroke="currentColor" stroke-width="1.7"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Informasi berpencar</h3><p>Instruksi tugas bisa muncul di WhatsApp, Microsoft Teams, email, atau platform pembelajaran kampus.</p></article>
+          <article class="problem-card"><div class="problem-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Deadline mudah terlewat</h3><p>Ketika jadwal dan tenggat tidak tercatat di satu tempat, mahasiswa berisiko lupa tugas yang harus dikerjakan.</p></article>
+          <article class="problem-card"><div class="problem-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 19V9m7 10V5m7 14v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Sulit menentukan prioritas</h3><p>Mahasiswa perlu memilah tugas yang mendesak, yang sedang dikerjakan, dan yang sudah selesai.</p></article>
+        </div>
+        <div class="solution-banner"><span style="font-size:23px">✦</span><span><strong>TaskKuliah hadir sebagai pusat pengelolaan tugas.</strong> Catat tugas dari berbagai sumber, lalu pantau semuanya dari satu dashboard.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Fitur utama</div><h2>Lebih teratur, tanpa ribet.</h2><p>Semua yang dibutuhkan untuk mengelola tugas perkuliahan, disusun dalam pengalaman yang sederhana.</p></div>
+        <div class="features-grid">
+          <article class="feature-card"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16.5" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 8h9m-9 4h9m-9 4h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Dashboard terpusat</h3><p>Lihat ringkasan tugas aktif, tugas selesai, dan deadline terdekat dari satu halaman.</p></article>
+          <article class="feature-card"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M7 3v4m10-4v4M3 10h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Kalender deadline</h3><p>Atur jadwal pengumpulan dan lihat tugas berdasarkan tanggal agar rencana lebih jelas.</p></article>
+          <article class="feature-card"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 14.2 8l5.3.5-4 3.5 1.2 5.2-4.7-2.8-4.7 2.8 1.2-5.2-4-3.5L9.8 8 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><h3>Prioritas tugas</h3><p>Tandai tingkat prioritas agar kamu lebih mudah menentukan tugas yang perlu didahulukan.</p></article>
+          <article class="feature-card"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Status pengerjaan</h3><p>Pantau progres setiap tugas melalui status belum dimulai, sedang dikerjakan, dan selesai.</p></article>
+          <article class="feature-card"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Pengingat deadline</h3><p>Pengingat membantu kamu memperhatikan tenggat penting sebelum waktu pengumpulan.</p></article>
+          <article class="feature-card"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z" stroke="currentColor" stroke-width="1.7"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" stroke="currentColor" stroke-width="1.7"/></svg></div><h3>Catatan sumber tugas</h3><p>Simpan asal informasi tugas, seperti WhatsApp, Teams, email, atau EdLink, sebagai pengingat konteks.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" id="cara-kerja">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Cara kerja</div><h2>Empat langkah untuk mulai tertata.</h2><p>Mulai dari mencatat tugas sampai memantau penyelesaiannya.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-number">LANGKAH 01</div><h3>Catat tugas</h3><p>Masukkan tugas yang kamu dapatkan dari berbagai platform.</p></article>
+          <article class="step"><div class="step-number">LANGKAH 02</div><h3>Atur detail</h3><p>Pilih mata kuliah, sumber informasi, prioritas, dan deadline.</p></article>
+          <article class="step"><div class="step-number">LANGKAH 03</div><h3>Pantau progres</h3><p>Lihat daftar tugas dan kalender untuk menentukan fokus berikutnya.</p></article>
+          <article class="step"><div class="step-number">LANGKAH 04</div><h3>Selesaikan tugas</h3><p>Perbarui status tugas dan lihat progres belajarmu.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prototype">
+      <div class="container prototype">
+        <div class="prototype-art" aria-label="Ilustrasi layar prototype TaskKuliah">
+          <div class="prototype-card"><div style="font-size:9px;color:var(--purple);font-weight:800;letter-spacing:1px">TASKKULIAH</div><div style="font-family:'Plus Jakarta Sans';font-size:17px;font-weight:800;margin-top:8px">Daftar Tugas</div><div class="mock-pill">Semua</div><div class="mock-pill">Berjalan</div><div class="line"></div><div style="font-size:10px;font-weight:700">Laporan Praktikum 4</div><div class="line short"></div><div style="font-size:10px;font-weight:700">Project UI/UX</div><div class="line"></div><div style="height:28px;border-radius:9px;background:var(--purple);margin-top:16px"></div></div>
+        </div>
+        <div class="prototype-copy"><div class="kicker">Coba langsung</div><h2>Kenali TaskKuliah lewat prototype interaktif.</h2><p>Jelajahi rancangan awal TaskKuliah dan coba alur utamanya: melihat dashboard, menambahkan tugas, membuka detail, serta memantau deadline melalui kalender.</p><ul><li><span class="check">✓</span> Navigasi antarlayar yang bisa diklik</li><li><span class="check">✓</span> Simulasi pengelolaan tugas kuliah</li><li><span class="check">✓</span> Tampilan dirancang untuk perangkat mobile</li></ul><a class="btn btn-primary" id="prototypeLink" href="https://www.figma.com/proto/1Jle7piMJ9UtbNgH29hdK7/TaskKuliah-Interactive-Mobile-Prototype?node-id=3-47&starting-point-node-id=3%3A47" target="_blank" rel="noopener noreferrer">Coba Prototype Figma <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="cta" id="validasi">
+      <div class="container">
+        <div class="cta-box">
+          <div><h2>Bantu kami membuat TaskKuliah lebih baik.</h2><p>Coba prototype-nya dan bagikan pendapatmu melalui formulir validasi. Masukanmu membantu kami memahami kebutuhan mahasiswa.</p></div>
+          <div class="cta-actions"><a class="btn btn-primary" href="https://www.figma.com/proto/1Jle7piMJ9UtbNgH29hdK7/TaskKuliah-Interactive-Mobile-Prototype?node-id=3-47&starting-point-node-id=3%3A47" target="_blank" rel="noopener noreferrer">Coba Prototype</a><a class="btn btn-outline" id="formLink" href="#validasi">Isi Form Validasi ↗</a></div>
+        </div>
+        <div class="form-notice" id="formNotice" role="status">Link Google Form TaskKuliah belum dipasang. Buka file <strong>index.html</strong>, cari <code>GOOGLE_FORM_URL</code>, lalu ganti nilainya dengan link formulir kelompokmu.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 12.5 10.2 16 17.5 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8 20 6v5.5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>TaskKuliah</a>
+      <p>Project validasi ide produk · Technopreneurship</p>
+      <p>© <span id="year">2026</span> TaskKuliah. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Ganti dengan URL Google Form khusus TaskKuliah sebelum publikasi.
+    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfOP4dR-3R-vCSRh4Wb-lVtYpkqsqTW4u5DuiLddSLA2HTCHQ/viewform?usp=publish-editor";
+
+    const formLink = document.getElementById("formLink");
+    const formNotice = document.getElementById("formNotice");
+    if (GOOGLE_FORM_URL && !GOOGLE_FORM_URL.includes("GANTI_LINK")) {
+      formLink.href = GOOGLE_FORM_URL;
+      formLink.target = "_blank";
+      formLink.rel = "noopener noreferrer";
+    } else {
+      formLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        formNotice.style.display = "block";
+        formNotice.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
