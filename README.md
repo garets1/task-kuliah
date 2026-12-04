@@ -12,21 +12,6 @@ Landing page promosi untuk prototype TaskKuliah, produk yang membantu mahasiswa 
 
 Buka `index.html` langsung di browser, atau gunakan ekstensi Live Server di Visual Studio Code.
 
-## Menghubungkan Google Form
-
-Buka `index.html`, cari baris berikut di bagian `<script>`:
-
-```js
-const GOOGLE_FORM_URL = "GANTI_LINK_GOOGLE_FORM_TASKKULIAH";
-```
-
-Ganti placeholder tersebut dengan link Google Form validasi TaskKuliah, misalnya:
-
-```js
-const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/FORM_ID/viewform";
-```
-
-Jangan gunakan link Google Form QuickSOS untuk TaskKuliah.
 
 ## Deploy ke GitHub Pages
 
