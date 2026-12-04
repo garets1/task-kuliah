@@ -34,7 +34,16 @@
     .btn-primary:hover{box-shadow:0 16px 30px rgba(91,97,232,.32)}
     .btn-outline{color:var(--purple);background:#fff;border:1px solid #dfe0fb}
     .btn-soft{background:var(--lav);color:var(--purple)}
-    .hero{position:relative;overflow:hidden;padding:84px 0 88px}
+    .top-cta-wrap{padding:18px 0 0;background:var(--bg)}
+    .top-cta{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:19px 23px;border:1px solid #e3e4ff;border-radius:20px;background:linear-gradient(105deg,#eeefff,#fff);box-shadow:0 12px 32px rgba(64,65,145,.07)}
+    .top-cta-copy{min-width:0}
+    .top-cta-kicker{color:var(--purple);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+    .top-cta-copy strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;letter-spacing:-.4px}
+    .top-cta-copy span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+    .top-cta-actions{display:flex;align-items:center;gap:9px;flex:none}
+    .top-cta-actions .btn{white-space:nowrap}
+    .top-form-notice{display:none;margin:9px 0 0;padding:10px 14px;border:1px solid #f2dfbf;border-radius:12px;background:#fff8ed;color:#98601b;font-size:12px}
+    .hero{position:relative;overflow:hidden;padding:60px 0 88px}
     .hero:before{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-210px;background:radial-gradient(circle,rgba(129,128,255,.18),rgba(129,128,255,0) 68%);pointer-events:none}
     .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:54px;position:relative}
     .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:#ededff;color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.4px}
@@ -137,8 +146,8 @@
     footer p{margin:0;color:#a7a9c3}
     .form-notice{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff5e9;color:#98601b;font-size:12px}
     .mobile-menu{display:none}
-    @media(max-width:900px){.hero-grid{gap:15px}.hero-visual{transform:scale(.9)}.steps{grid-template-columns:repeat(2,1fr)}.prototype{gap:28px}}
-    @media(max-width:700px){.container{width:min(100% - 34px,520px)}nav{height:68px}.nav-links{display:none}.nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;padding:18px 24px 22px;background:#fff;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}.mobile-menu{display:grid;place-items:center;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;width:40px;height:40px}.nav-cta{display:none}.hero{padding:60px 0 48px}.hero-grid{grid-template-columns:1fr}.hero-copy{font-size:14px}.hero-visual{min-height:490px;margin-top:0;transform:none}.phone{width:270px}.float-card.one{left:0;top:70px}.float-card.two{right:0;bottom:72px}.section{padding:65px 0}.problem-grid,.features-grid{grid-template-columns:1fr}.problem-card,.feature-card{padding:21px}.solution-banner{align-items:flex-start;font-size:12px}.steps{grid-template-columns:1fr 1fr}.step{padding:18px 15px}.prototype{grid-template-columns:1fr}.prototype-art{min-height:300px;order:2}.prototype-copy{order:1}.cta{padding:52px 0}.cta-box{padding:28px 23px;align-items:flex-start;flex-direction:column}.cta-actions{width:100%}.cta-actions .btn{flex:1}.footer-inner{flex-direction:column;align-items:flex-start}.footer-inner p{line-height:1.7}}
+    @media(max-width:900px){.top-cta{align-items:flex-start;flex-direction:column}.top-cta-actions{width:100%}.top-cta-actions .btn{flex:1}.hero-grid{gap:15px}.hero-visual{transform:scale(.9)}.steps{grid-template-columns:repeat(2,1fr)}.prototype{gap:28px}}
+    @media(max-width:700px){.container{width:min(100% - 34px,520px)}nav{height:68px}.nav-links{display:none}.nav-links.open{display:flex;position:absolute;top:68px;left:0;right:0;padding:18px 24px 22px;background:#fff;flex-direction:column;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line)}.mobile-menu{display:grid;place-items:center;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;width:40px;height:40px}.nav-cta{display:none}.top-cta-wrap{padding:13px 0 0}.top-cta{padding:17px;border-radius:17px;gap:13px}.top-cta-copy strong{font-size:14px}.top-cta-actions{flex-direction:column}.top-cta-actions .btn{width:100%}.hero{padding:38px 0 48px}.hero-grid{grid-template-columns:1fr}.hero-copy{font-size:14px}.hero-visual{min-height:490px;margin-top:0;transform:none}.phone{width:270px}.float-card.one{left:0;top:70px}.float-card.two{right:0;bottom:72px}.section{padding:65px 0}.problem-grid,.features-grid{grid-template-columns:1fr}.problem-card,.feature-card{padding:21px}.solution-banner{align-items:flex-start;font-size:12px}.steps{grid-template-columns:1fr 1fr}.step{padding:18px 15px}.prototype{grid-template-columns:1fr}.prototype-art{min-height:300px;order:2}.prototype-copy{order:1}.cta{padding:52px 0}.cta-box{padding:28px 23px;align-items:flex-start;flex-direction:column}.cta-actions{width:100%}.cta-actions .btn{flex:1}.footer-inner{flex-direction:column;align-items:flex-start}.footer-inner p{line-height:1.7}}
     @media(max-width:390px){h1{font-size:40px}.steps{grid-template-columns:1fr}.hero-actions .btn{width:100%}.phone{transform:scale(.94) rotate(-4deg)}}
   </style>
 </head>
@@ -160,6 +169,23 @@
       </nav>
     </div>
   </div>
+
+  <section class="top-cta-wrap" aria-label="Akses cepat TaskKuliah">
+    <div class="container">
+      <div class="top-cta">
+        <div class="top-cta-copy">
+          <div class="top-cta-kicker">Mulai di sini</div>
+          <strong>Sudah siap mencoba TaskKuliah?</strong>
+          <span>Coba prototype interaktif, lalu bantu kami dengan mengisi survei validasi.</span>
+        </div>
+        <div class="top-cta-actions">
+          <a class="btn btn-primary" href="https://www.figma.com/proto/1Jle7piMJ9UtbNgH29hdK7/TaskKuliah-Interactive-Mobile-Prototype?node-id=3-47&starting-point-node-id=3%3A47" target="_blank" rel="noopener noreferrer">Coba Prototype <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline form-link" id="formLink" href="#validasi">Isi Google Form Validasi ↗</a>
+        </div>
+      </div>
+      <div class="top-form-notice" id="formNotice" role="status">Link Google Form TaskKuliah belum dipasang. Tautan akan diaktifkan setelah URL Google Form kelompok dimasukkan ke file <strong>index.html</strong>.</div>
+    </div>
+  </section>
 
   <main>
     <section class="hero" id="home">
@@ -244,9 +270,8 @@
       <div class="container">
         <div class="cta-box">
           <div><h2>Bantu kami membuat TaskKuliah lebih baik.</h2><p>Coba prototype-nya dan bagikan pendapatmu melalui formulir validasi. Masukanmu membantu kami memahami kebutuhan mahasiswa.</p></div>
-          <div class="cta-actions"><a class="btn btn-primary" href="https://www.figma.com/proto/1Jle7piMJ9UtbNgH29hdK7/TaskKuliah-Interactive-Mobile-Prototype?node-id=3-47&starting-point-node-id=3%3A47" target="_blank" rel="noopener noreferrer">Coba Prototype</a><a class="btn btn-outline" id="formLink" href="#validasi">Isi Form Validasi ↗</a></div>
+          <div class="cta-actions"><a class="btn btn-primary" href="https://www.figma.com/proto/1Jle7piMJ9UtbNgH29hdK7/TaskKuliah-Interactive-Mobile-Prototype?node-id=3-47&starting-point-node-id=3%3A47" target="_blank" rel="noopener noreferrer">Coba Prototype</a><a class="btn btn-outline form-link" id="formLinkBottom" href="#validasi">Isi Google Form Validasi ↗</a></div>
         </div>
-        <div class="form-notice" id="formNotice" role="status">Link Google Form TaskKuliah belum dipasang. Buka file <strong>index.html</strong>, cari <code>GOOGLE_FORM_URL</code>, lalu ganti nilainya dengan link formulir kelompokmu.</div>
       </div>
     </section>
   </main>
@@ -261,20 +286,22 @@
 
   <script>
     // Ganti dengan URL Google Form khusus TaskKuliah sebelum publikasi.
-    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfOP4dR-3R-vCSRh4Wb-lVtYpkqsqTW4u5DuiLddSLA2HTCHQ/viewform?usp=publish-editor";
+    const GOOGLE_FORM_URL = "GANTI_LINK_GOOGLE_FORM_TASKKULIAH";
 
-    const formLink = document.getElementById("formLink");
+    const formLinks = document.querySelectorAll(".form-link");
     const formNotice = document.getElementById("formNotice");
     if (GOOGLE_FORM_URL && !GOOGLE_FORM_URL.includes("GANTI_LINK")) {
-      formLink.href = GOOGLE_FORM_URL;
-      formLink.target = "_blank";
-      formLink.rel = "noopener noreferrer";
+      formLinks.forEach((link) => {
+        link.href = GOOGLE_FORM_URL;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      });
     } else {
-      formLink.addEventListener("click", (event) => {
+      formLinks.forEach((link) => link.addEventListener("click", (event) => {
         event.preventDefault();
         formNotice.style.display = "block";
         formNotice.scrollIntoView({ behavior: "smooth", block: "center" });
-      });
+      }));
     }
 
     const menuButton = document.getElementById("menuButton");
